@@ -1,0 +1,151 @@
+import CodeRunner from "../../components/CodeRunner"
+import Pseudocode from "../../components/Pseudocode"
+
+{/* # QuickSort */}
+
+QuickSort es un algoritmo de ordenamiento basado en **divide y vencerás**.
+
+Dado un arreglo A:
+
+$$
+A=\{a_1,a_2,...,a_n\}
+$$
+
+elige un **pivote** y divide el arreglo en dos partes:
+
+- elementos menores al pivote
+- elementos mayores al pivote
+
+Luego aplica el mismo proceso recursivamente.
+
+---
+
+## Idea matemática
+
+Si $p$ es el pivote:
+
+$$
+A = \{x \in A \mid x < p\} \cup \{p\} \cup \{x \in A \mid x > p\}
+$$
+
+---
+
+## Pseudocódigo
+
+<Pseudocode
+code={`
+QUICKSORT(A, low, high)
+
+if low < high
+    p = partition(A)
+    QUICKSORT(A, low, p-1)
+    QUICKSORT(A, p+1, high)
+`}
+/>
+
+---
+{/*
+## Ejecuta QuickSort para JS
+
+<CodeRunner
+language="javascript"
+defaultCode="
+function quickSort(arr){
+
+ if(arr.length <= 1) return arr;
+
+ let pivot = arr[arr.length-1];
+ let left = [];
+ let right = [];
+
+ for(let i=0;i<arr.length-1;i++){
+
+  if(arr[i] < pivot){
+   left.push(arr[i]);
+  }else{
+   right.push(arr[i]);
+  }
+
+ }
+
+ return [...quickSort(left), pivot, ...quickSort(right)];
+}
+
+let arr = [8,3,5,2,9,1];
+
+quickSort(arr);
+"
+/>
+*/}
+
+<CodeRunner
+language="python"
+defaultCode={`
+def quick_sort(arr):
+    # Caso base
+    if len(arr) <= 1:
+        return arr
+    
+    mid_index = len(arr) // 2
+    pivot = arr[mid_index]
+    print(f"Pivote seleccionado: {pivot}, arreglo actual: {arr}")
+    
+    menores = []
+    mayores_iguales = []
+    
+    for index, elemento in enumerate(arr):
+        if index == mid_index:
+            continue
+        if elemento < pivot:
+            menores.append(elemento)
+            #print(f"{elemento} < {pivot}, va a 'menores': {menores}")
+        else:
+            mayores_iguales.append(elemento)
+            #print(f"{elemento} >= {pivot}, va a 'mayores_iguales': {mayores_iguales}")
+    
+    # Recursión
+    sorted_menores = quick_sort(menores)
+    sorted_mayores = quick_sort(mayores_iguales)
+    
+    # Combinación 
+    arreglo_ordenado = sorted_menores + [pivot] + sorted_mayores
+    return arreglo_ordenado
+
+# Ejemplo
+arreglo = [8, 3, 5, 2, 9, 1]
+quick_sort(arreglo)
+`}
+/>
+
+---
+## Complejidad
+
+<table>
+  <thead>
+    <tr>
+      <th>Caso</th>
+      <th>Complejidad</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mejor</td>
+      <td>$O(n \log n)$</td>
+    </tr>
+    <tr>
+      <td>Promedio</td>
+      <td>$O(n \log n)$</td>
+    </tr>
+    <tr>
+      <td>Peor</td>
+      <td>$O(n^2)$</td>
+    </tr>
+  </tbody>
+</table>
+
+
+---
+
+## Explicación
+
+El peor caso ocurre cuando el pivote divide el arreglo de forma muy desbalanceada.

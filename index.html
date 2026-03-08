@@ -5,9 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>academic-3d</title>
+    <!--Se carga Pyodide en la app de React para poder  utilizar python-->
+    <script 
+      src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"
+      integrity="b4IZetZNE8bVncsQqlcH4ZZFC58BslGU2LVj47xUtIMOw72axMESbPe8spBylXnd"
+      crossorigin="anonymous">
+    </script>
   </head>
-  <!--Se carga Pyodide en la app de React para poder  utilizar python-->
-  <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+  
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

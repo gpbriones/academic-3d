@@ -2,7 +2,12 @@ export const topics = [
   {
     id: "burbuja",
     name: "Ordenamiento de burbuja (BubbleSort)",
-    description: "Algoritmo de ordenamiento ",
+    /*description: "Algoritmo de ordenamiento ",*/
+  },
+  {
+    id: "quicksort",
+    name: "Ordenamiento rápido (Quicksort)",
+   /* description: "Algoritmo de ordenamiento ",*/
   },
  /* {
     id: "genetic",

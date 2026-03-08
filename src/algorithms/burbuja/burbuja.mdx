@@ -1,0 +1,136 @@
+import CodeRunner from "../../components/CodeRunner"
+import Pseudocode from "../../components/Pseudocode"
+
+{/* # Bubble Sort --> */}
+
+El algoritmo de burbuja es un algoritmo de ordenamiento basado en **comparaciones e intercambios sucesivos**.
+
+Dado un arreglo A de $n$ elementos:
+
+$$
+A=\{a_1, a_2, \ldots, a_n\}
+$$
+
+compara los **elementos consecutivos** e intercambia sus posiciones si están en el orden incorrecto.
+
+En cada iteración, el elemento más grande **“se irá desplazando”** hacia el final del arreglo.
+
+---
+
+## Idea matemática
+
+Para cada par adyacente $(a_i, a_{i+1})$.
+
+Si $a_i > a_{i+1}$ entonces se intercambian:
+
+$$
+(a_i, a_{i+1}) \rightarrow (a_{i+1}, a_i)
+$$
+
+---
+
+## Pseudocódigo
+
+<Pseudocode
+code={`
+BUBBLE-SORT(A)
+for i = 1 to n
+    for j = 1 to n-i
+        if A[j] > A[j+1]
+            intercambia(A[j], A[j+1])
+`}
+/>
+
+---
+{/*
+## Ejecuta Bubble Sort en JS
+
+ <!CodeRunner
+language="javascript"
+defaultCode="
+function bubbleSort(arr){
+
+ let n = arr.length;
+
+ for(let i=0;i<n;i++){
+
+  for(let j=0;j<n-i-1;j++){
+
+   if(arr[j] > arr[j+1]){
+
+    let temp = arr[j];
+    arr[j] = arr[j+1];
+    arr[j+1] = temp;
+
+   }
+
+  }
+
+ }
+
+ return arr;
+}
+
+let arr = [8,3,5,2,9,1];
+
+bubbleSort(arr);
+"
+/>
+*/}
+
+## Ejecuta Bubble Sort en Python
+
+<CodeRunner
+language="python"
+defaultCode={`
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    return arr
+
+bubble_sort([8,3,5,2,9,1])
+`}
+/>
+
+---
+
+## Complejidad
+
+<table>
+  <thead>
+    <tr>
+      <th>Caso</th>
+      <th>Complejidad</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mejor</td>
+      <td>$O(n)$</td>
+    </tr>
+    <tr>
+      <td>Promedio</td>
+      <td>$O(n^2)$</td>
+    </tr>
+    <tr>
+      <td>Peor</td>
+      <td>$O(n^2)$</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+
+## Explicación
+
+En cada pasada del algoritmo, el elemento más grande del arreglo **se desplaza hacia la última posición**.
+
+Después de cada iteración:
+
+- el último elemento queda ordenado
+- el algoritmo reduce el rango de comparación
+
+Debido a que realiza muchas comparaciones, **Bubble Sort es ineficiente para arreglos grandes**, pero es útil para entender los algoritmos de ordenamiento.
